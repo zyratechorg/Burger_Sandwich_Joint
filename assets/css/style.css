@@ -139,8 +139,8 @@ p {
 
 .container-fluid {
   max-width: 100%;
-  padding-left: clamp(1rem, 4vw, 3rem);
-  padding-right: clamp(1rem, 4vw, 3rem);
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
 }
 
 .section {
@@ -381,8 +381,8 @@ p {
 
 .site-header .container {
   max-width: 1540px;
-  padding-left: clamp(1rem, 2.5vw, 2.5rem);
-  padding-right: clamp(1rem, 2.5vw, 2.5rem);
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
 }
 
 .header-inner {
@@ -1756,8 +1756,8 @@ p {
   z-index: 3;
   display: flex;
   flex-direction: column;
-  height: 210px;
   width: 100%;
+  height: 165px;
   justify-content: flex-start;
 }
 
@@ -1768,7 +1768,7 @@ p {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.35rem;
   display: block;
   line-height: 1.2;
 }
@@ -1779,18 +1779,14 @@ p {
   color: #FFFFFF;
   margin-bottom: 0.5rem;
   line-height: 1.25;
-  min-height: 2.5em;
-  display: flex;
-  align-items: flex-start;
 }
 
 .category-card-desc {
   font-size: 0.88rem;
   color: #E2E2E2;
-  margin-bottom: 0.75rem;
-  line-height: 1.42;
-  min-height: 4.2em;
-  flex-grow: 1;
+  margin-bottom: 0.85rem;
+  line-height: 1.45;
+  min-height: 2.9em;
 }
 
 .category-card-link {
@@ -1804,11 +1800,13 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-top: auto;
+  transition: all var(--transition-fast);
 }
 
 .category-card:hover .category-card-link {
   color: #FFFFFF;
   text-decoration: underline;
+  transform: translateX(4px);
 }
 
 [data-theme="light"] .category-card-title {
@@ -1877,7 +1875,18 @@ p {
 .hero-1-content {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.hero-1-content .section-tag {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.95rem !important;
+  margin-bottom: 0;
+  display: inline-flex;
 }
 
 .hero-title {
@@ -2047,7 +2056,10 @@ p {
   position: relative;
   z-index: 3;
   text-align: center;
-  padding: 1rem 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
   max-width: 880px;
   display: flex;
   flex-direction: column;
@@ -8168,16 +8180,7 @@ body[dir="rtl"],
 }
 
 .spectrum-watermark {
-  position: absolute;
-  top: -1.5rem;
-  right: 0;
-  font-family: var(--font-heading);
-  font-size: 7.5rem;
-  font-weight: 900;
-  line-height: 0.8;
-  color: rgba(255, 255, 255, 0.035);
-  pointer-events: none;
-  user-select: none;
+  display: none !important;
 }
 
 .spectrum-tag-pill {
@@ -8219,7 +8222,7 @@ body[dir="rtl"],
 .spectrum-specs-matrix {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem 1.5rem;
+  gap: 1.15rem 2rem;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: var(--radius-lg);
@@ -8230,20 +8233,23 @@ body[dir="rtl"],
 .spec-matrix-item {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  justify-content: flex-end;
+  gap: 0.45rem;
 }
 
 .spec-label-row {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-size: 0.8rem;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: clamp(0.74rem, 0.78vw, 0.78rem);
+  min-height: 2.2rem;
 }
 
 .spec-label {
   color: #888888;
   font-weight: 500;
+  line-height: 1.35;
 }
 
 .spec-val {
@@ -8251,6 +8257,7 @@ body[dir="rtl"],
   font-weight: 700;
   text-align: right;
   white-space: nowrap;
+  line-height: 1.35;
 }
 
 .spec-meter-track {
@@ -8342,6 +8349,10 @@ body[dir="rtl"],
     flex-direction: column;
     align-items: flex-start;
     gap: 0.15rem;
+    min-height: auto;
+  }
+  .spec-label {
+    max-width: 100%;
   }
   .spec-val {
     white-space: normal;
@@ -12002,3 +12013,30 @@ body[dir="rtl"],
 
 
 
+
+
+/* Consistent global horizontal padding across all pages, sections, and section labels */
+.container,
+.container-narrow,
+.container-fluid,
+.site-header .container,
+.site-footer .container,
+.page-hero > .container,
+.services-hero > .container,
+.hero-1-container,
+.hero-2-container {
+  padding-left: clamp(1rem, 3vw, 2.5rem) !important;
+  padding-right: clamp(1rem, 3vw, 2.5rem) !important;
+}
+
+/* Maintain identical, balanced left and right padding across all section labels */
+.section-tag,
+.service-live-badge,
+.spotlight-stage-tag,
+.hero-2-badge,
+.stage-pill-tag,
+.ad-strip-tag {
+  padding-left: 1.1rem !important;
+  padding-right: 1.1rem !important;
+  box-sizing: border-box;
+}
